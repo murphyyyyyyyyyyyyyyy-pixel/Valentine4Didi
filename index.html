@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine ❤️</title>
+
+<style>
+:root{
+  --no-left: 66%;
+  --no-bottom: 235px;
+}
+
+body{
+  display:grid;
+  place-items:center;
+  min-height:100vh;
+  margin:0;
+  background:linear-gradient(135deg,#f3d6e3,#e7c7d5);
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+}
+
+.scene{
+  position:relative;
+  width:600px;
+  height:700px;
+}
+
+/* Images décoratives */
+.deco-img{
+  position:absolute;
+  width:180px;
+  height:auto;
+  opacity:0;
+  visibility:hidden;
+  z-index:3;
+  animation:float-gentle 3s ease-in-out infinite;
+  transition:opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.deco-img.show-on-success{
+  opacity:0.9;
+  visibility:visible;
+}
+
+/* Images d'oursons - visibles au début */
+.bear-img{
+  position:absolute;
+  width:180px;
+  height:auto;
+  opacity:0.9;
+  visibility:visible;
+  z-index:3;
+  animation:float-gentle 3s ease-in-out infinite;
+  transition:opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.bear-img.hide-on-success{
+  opacity:0;
+  visibility:hidden;
+}
+
+.deco-top-left{
+  top:20px;
+  left:-100px;
+  animation-delay:0s;
+}
+
+.deco-top-right{
+  top:30px;
+  right:-100px;
+  animation-delay:1s;
+}
+
+.deco-bottom-left{
+  bottom:100px;
+  left:-110px;
+  animation-delay:0.5s;
+}
+
+.deco-bottom-right{
+  bottom:120px;
+  right:-100px;
+  animation-delay:1.5s;
+}
+
+@keyframes float-gentle{
+  0%, 100%{
+    transform:translateY(0px);
+  }
+  50%{
+    transform:translateY(-10px);
+  }
+}
+
+/* QUESTION */
+.question-box{
+  position:absolute;
+  top:70px;
+  left:50%;
+  transform:translateX(-50%);
+  background:white;
+  padding:28px 40px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+  text-align:center;
+  z-index:10;
+}
+
+h1{
+  color:#d32f2f;
+  margin:0 0 20px 0;
+  font-size:1.5rem;
+  font-weight:700;
+  line-height:1.4;
+}
+
+button{
+  padding:14px 38px;
+  font-size:1.1rem;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:700;
+  transition:.2s;
+  box-shadow:0 4px 15px rgba(0,0,0,.1);
+}
+
+/* OUI */
+#yes{
+  background:#4caf50;
+  color:white;
+}
+#yes:hover{
+  transform:scale(1.05);
+}
+
+/* NON */
+#no{
+  position:absolute;
+  left:var(--no-left);
+  bottom:var(--no-bottom);
+  transform:translateX(-50%);
+  background:#f44336;
+  color:white;
+  z-index:20;
+}
+
+#no:hover:not(.blocked){
+  transform:translateX(-50%) scale(1.05);
+}
+
+#no.blocked{
+  pointer-events:none;
+  opacity:0.7;
+}
+
+/* PERSONNAGES */
+.character{
+  position:absolute;
+  bottom:50px;
+  left:50%;
+  transform:translateX(-50%);
+  width:320px;
+  height:320px;
+  transition:all .4s ease;
+  pointer-events:none;
+}
+
+.character img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+#dudu-happy{
+  z-index:5;
+}
+
+#dudu-angry{
+  z-index:6;
+}
+
+/* Quand il bloque */
+#dudu-angry.blocking{
+  bottom:95px;
+  left:54%;
+  transform:translateX(-50%) scale(1.08);
+  z-index:999;
+}
+
+.character.hidden{ 
+  opacity:0;
+  visibility:hidden;
+}
+
+.character.visible{ 
+  opacity:1;
+  visibility:visible;
+}
+
+/* Message final */
+.success-msg{
+  display:none;
+  font-size:1.7rem;
+  color:#d32f2f;
+  font-weight:800;
+  margin-top:20px;
+}
+
+.success-msg.show{
+  display:block;
+}
+
+/* Coeurs */
+@keyframes float{
+  to{
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+  <!-- Images d'oursons - visibles au début -->
+  <img src="dudu et bubu plage.png" alt="Bears beach" class="bear-img deco-top-left">
+  <img src="dudu et bubu calin.png" alt="Bears hug" class="bear-img deco-top-right">
+  <img src="bubu sur dudu.png" alt="Bears piggyback" class="bear-img deco-bottom-left">
+
+  <!-- Images de couple - apparaissent après Oui -->
+  <img src="titididi1.png" alt="Couple 1" class="deco-img deco-top-left">
+  <img src="titididi2.png" alt="Couple 2" class="deco-img deco-top-right">
+  <img src="titididi3.png" alt="Couple 3" class="deco-img deco-bottom-left">
+  <img src="titididi4.png" alt="Couple 4" class="deco-img deco-bottom-right">
+
+  <div class="question-box">
+    <h1 id="question">Didi Bubu cutie lovely cutest<br>do you want to be my valentine? 😍</h1>
+    <button id="yes">Oui</button>
+    <p class="success-msg" id="msg">Thanks Didi I know you would say yes 🐻💗</p>
+  </div>
+
+  <button id="no">Non</button>
+
+  <div class="character visible" id="dudu-happy">
+    <img src="dudusansfond.png" alt="Happy">
+  </div>
+
+  <div class="character hidden" id="dudu-angry">
+    <img src="duduvenere.png" alt="Angry">
+  </div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const duduHappy = document.getElementById("dudu-happy");
+const duduAngry = document.getElementById("dudu-angry");
+const msg = document.getElementById("msg");
+const question = document.getElementById("question");
+
+let noClicked = false;
+
+/* NON */
+noBtn.addEventListener("click", (e) => {
+  if(noClicked) return;
+  noClicked = true;
+
+  console.log("Non clicked!");
+
+  // swap personnages
+  duduHappy.classList.remove("visible");
+  duduHappy.classList.add("hidden");
+
+  duduAngry.classList.remove("hidden");
+  duduAngry.classList.add("visible");
+
+  console.log("Characters swapped");
+
+  // met dudu vénère devant le bouton
+  setTimeout(()=>{
+    duduAngry.classList.add("blocking");
+    noBtn.classList.add("blocked");
+    console.log("Blocking applied");
+  },50);
+});
+
+/* OUI */
+yesBtn.addEventListener("click", () => {
+  question.style.display="none";
+  yesBtn.style.display="none";
+  noBtn.style.display="none";
+  msg.classList.add("show");
+
+  duduAngry.classList.remove("blocking");
+  duduAngry.classList.remove("visible");
+  duduAngry.classList.add("hidden");
+
+  duduHappy.classList.remove("hidden");
+  duduHappy.classList.add("visible");
+
+  document.body.style.background="linear-gradient(135deg,#ffcdd2,#f8bbd0)";
+
+  // Cacher les images d'oursons
+  const bearImages = document.querySelectorAll('.bear-img');
+  bearImages.forEach(img => {
+    img.classList.add('hide-on-success');
+  });
+
+  // Afficher les images de couple
+  const decoImages = document.querySelectorAll('.deco-img');
+  decoImages.forEach(img => {
+    img.classList.add('show-on-success');
+  });
+
+  for(let i=0;i<40;i++){
+    setTimeout(createHeart,i*80);
+  }
+});
+
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.innerHTML="❤️";
+  heart.style.position="absolute";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.top="100vh";
+  heart.style.fontSize=(Math.random()*20+15)+"px";
+  heart.style.animation=`float ${Math.random()*3+2}s linear forwards`;
+  heart.style.zIndex="9999";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+}
+</script>
+
+</body>
+</html>
